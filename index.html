@@ -1,0 +1,724 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>IzbaVit — Пространство комплексного оздоровления</title>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;1,300;1,400&family=Jost:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  :root {
+    --cream: #F5F0E8;
+    --cream-dark: #EAE3D2;
+    --forest: #2C3D2E;
+    --forest-mid: #3D5440;
+    --forest-light: #5A7A5C;
+    --gold: #B8894A;
+    --gold-light: #D4A96A;
+    --bark: #7A5C3C;
+    --text-dark: #1E2B1F;
+    --text-mid: #4A5E4C;
+    --text-light: #7A8E7C;
+  }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    font-family: 'Jost', sans-serif;
+    background: var(--cream);
+    color: var(--text-dark);
+    overflow-x: hidden;
+  }
+
+  /* NAV */
+  nav {
+    position: fixed; top: 0; left: 0; right: 0;
+    z-index: 100;
+    display: flex; align-items: center; justify-content: space-between;
+    padding: 1.2rem 4rem;
+    background: rgba(245,240,232,0.92);
+    backdrop-filter: blur(10px);
+    border-bottom: 1px solid rgba(44,61,46,0.1);
+  }
+  .nav-logo {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1.6rem; font-weight: 600; letter-spacing: 0.08em;
+    color: var(--forest);
+    text-decoration: none;
+  }
+  .nav-logo span { color: var(--gold); }
+  .nav-links { display: flex; gap: 2.5rem; list-style: none; }
+  .nav-links a {
+    font-size: 0.82rem; letter-spacing: 0.12em; text-transform: uppercase;
+    color: var(--text-mid); text-decoration: none;
+    transition: color 0.2s;
+  }
+  .nav-links a:hover { color: var(--forest); }
+
+  /* HERO */
+  .hero {
+    min-height: 100vh;
+    display: flex; flex-direction: column; justify-content: center;
+    padding: 8rem 4rem 4rem;
+    position: relative;
+    overflow: hidden;
+  }
+  .hero-bg {
+    position: absolute; inset: 0;
+    background: radial-gradient(ellipse 80% 60% at 70% 50%, #D4E8D4 0%, transparent 60%),
+                radial-gradient(ellipse 50% 80% at 20% 80%, #E8DCC8 0%, transparent 50%);
+    opacity: 0.5;
+  }
+  .hero-eyebrow {
+    font-size: 0.75rem; letter-spacing: 0.25em; text-transform: uppercase;
+    color: var(--gold); margin-bottom: 1.5rem;
+    position: relative;
+    display: flex; align-items: center; gap: 1rem;
+  }
+  .hero-eyebrow::before {
+    content: ''; display: block;
+    width: 40px; height: 1px; background: var(--gold);
+  }
+  .hero-title {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: clamp(3.5rem, 8vw, 7rem);
+    font-weight: 300; line-height: 1.05;
+    color: var(--forest);
+    position: relative;
+    max-width: 900px;
+  }
+  .hero-title em { font-style: italic; color: var(--gold); }
+  .hero-subtitle {
+    margin-top: 2rem;
+    font-size: 1.1rem; font-weight: 300; line-height: 1.8;
+    color: var(--text-mid);
+    max-width: 560px;
+    position: relative;
+    border-left: 2px solid var(--gold);
+    padding-left: 1.5rem;
+  }
+  .hero-cta {
+    margin-top: 3rem;
+    display: flex; gap: 1.2rem; align-items: center;
+    position: relative;
+  }
+  .btn-primary {
+    padding: 0.9rem 2.5rem;
+    background: var(--forest);
+    color: var(--cream);
+    font-family: 'Jost', sans-serif;
+    font-size: 0.82rem; letter-spacing: 0.15em; text-transform: uppercase;
+    border: none; cursor: pointer;
+    transition: background 0.25s, transform 0.15s;
+    text-decoration: none; display: inline-block;
+  }
+  .btn-primary:hover { background: var(--forest-mid); transform: translateY(-1px); }
+  .btn-ghost {
+    padding: 0.9rem 2rem;
+    background: transparent;
+    color: var(--forest);
+    font-family: 'Jost', sans-serif;
+    font-size: 0.82rem; letter-spacing: 0.15em; text-transform: uppercase;
+    border: 1px solid var(--forest);
+    cursor: pointer; transition: all 0.25s;
+    text-decoration: none; display: inline-block;
+  }
+  .btn-ghost:hover { background: var(--forest); color: var(--cream); }
+
+  .hero-ornament {
+    position: absolute; right: 4rem; top: 50%;
+    transform: translateY(-50%);
+    width: 420px; height: 420px;
+    opacity: 0.12;
+  }
+
+  /* SECTION COMMONS */
+  section { padding: 7rem 4rem; }
+  .section-eyebrow {
+    font-size: 0.72rem; letter-spacing: 0.3em; text-transform: uppercase;
+    color: var(--gold); margin-bottom: 1rem;
+    display: flex; align-items: center; gap: 1rem;
+  }
+  .section-eyebrow::before {
+    content: ''; display: block;
+    width: 32px; height: 1px; background: var(--gold);
+  }
+  .section-title {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: clamp(2.2rem, 5vw, 3.8rem);
+    font-weight: 400; line-height: 1.1;
+    color: var(--forest);
+  }
+  .section-title em { font-style: italic; color: var(--gold); }
+
+  /* ABOUT / PRACTITIONER */
+  .about {
+    background: var(--forest);
+    display: grid; grid-template-columns: 1fr 1fr; gap: 6rem;
+    align-items: center;
+  }
+  .about-text .section-eyebrow { color: var(--gold-light); }
+  .about-text .section-eyebrow::before { background: var(--gold-light); }
+  .about-text .section-title { color: var(--cream); }
+  .about-text .section-title em { color: var(--gold-light); }
+  .about-body {
+    margin-top: 1.5rem; font-size: 1rem; line-height: 1.9;
+    color: rgba(245,240,232,0.75); font-weight: 300;
+  }
+  .about-body strong { color: var(--cream); font-weight: 500; }
+  .about-stats {
+    margin-top: 3rem;
+    display: grid; grid-template-columns: 1fr 1fr; gap: 1.5rem;
+  }
+  .stat-card {
+    padding: 1.5rem;
+    border: 1px solid rgba(245,240,232,0.15);
+  }
+  .stat-number {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 3rem; font-weight: 300;
+    color: var(--gold-light);
+  }
+  .stat-label {
+    font-size: 0.78rem; letter-spacing: 0.1em;
+    color: rgba(245,240,232,0.55);
+    margin-top: 0.3rem;
+  }
+  .about-visual {
+    position: relative;
+    display: flex; align-items: center; justify-content: center;
+  }
+  .about-circle-outer {
+    width: 340px; height: 340px; border-radius: 50%;
+    border: 1px solid rgba(184,137,74,0.3);
+    display: flex; align-items: center; justify-content: center;
+  }
+  .about-circle-inner {
+    width: 280px; height: 280px; border-radius: 50%;
+    background: rgba(184,137,74,0.08);
+    border: 1px solid rgba(184,137,74,0.2);
+    display: flex; flex-direction: column; align-items: center; justify-content: center;
+    gap: 0.5rem; text-align: center; padding: 2rem;
+  }
+  .about-circle-name {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1.6rem; font-weight: 500; color: var(--cream);
+  }
+  .about-circle-role {
+    font-size: 0.72rem; letter-spacing: 0.18em; text-transform: uppercase;
+    color: var(--gold-light); line-height: 1.6;
+  }
+
+  /* FORMULA / METHOD */
+  .formula { background: var(--cream-dark); }
+  .formula-intro {
+    max-width: 680px; margin-bottom: 4rem;
+    font-size: 1.05rem; line-height: 1.9; color: var(--text-mid); font-weight: 300;
+  }
+  .formula-grid {
+    display: grid; grid-template-columns: repeat(3, 1fr); gap: 2rem;
+  }
+  .formula-card {
+    padding: 2.5rem 2rem;
+    background: var(--cream);
+    border-top: 3px solid var(--gold);
+    position: relative;
+  }
+  .formula-num {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 4rem; font-weight: 300; line-height: 1;
+    color: rgba(184,137,74,0.2);
+    position: absolute; top: 1rem; right: 1.5rem;
+  }
+  .formula-icon {
+    width: 44px; height: 44px; border-radius: 50%;
+    background: var(--forest);
+    display: flex; align-items: center; justify-content: center;
+    margin-bottom: 1.5rem;
+  }
+  .formula-icon svg { width: 22px; height: 22px; stroke: var(--cream); fill: none; stroke-width: 1.5; }
+  .formula-card-title {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1.5rem; font-weight: 500; color: var(--forest);
+    margin-bottom: 0.8rem;
+  }
+  .formula-card-body {
+    font-size: 0.9rem; line-height: 1.8; color: var(--text-mid); font-weight: 300;
+  }
+
+  /* SPINE SECTION */
+  .spine {
+    background: var(--cream);
+    display: grid; grid-template-columns: 1fr 1.2fr; gap: 6rem; align-items: start;
+  }
+  .spine-zones { margin-top: 3rem; display: flex; flex-direction: column; gap: 0; }
+  .spine-zone {
+    padding: 1.5rem 0;
+    border-bottom: 1px solid rgba(44,61,46,0.1);
+    cursor: pointer;
+    transition: padding-left 0.2s;
+  }
+  .spine-zone:first-child { border-top: 1px solid rgba(44,61,46,0.1); }
+  .spine-zone:hover { padding-left: 0.5rem; }
+  .spine-zone-header {
+    display: flex; align-items: center; gap: 1rem;
+    margin-bottom: 0.5rem;
+  }
+  .zone-dot {
+    width: 8px; height: 8px; border-radius: 50%;
+    background: var(--gold); flex-shrink: 0;
+  }
+  .spine-zone-title {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1.25rem; font-weight: 500; color: var(--forest);
+  }
+  .spine-zone-body {
+    font-size: 0.85rem; line-height: 1.8; color: var(--text-mid);
+    padding-left: 1.5rem; font-weight: 300;
+  }
+  .spine-right { position: sticky; top: 120px; }
+  .spine-quote {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1.7rem; font-weight: 300; font-style: italic;
+    color: var(--forest); line-height: 1.5;
+    border-left: 3px solid var(--gold);
+    padding-left: 2rem;
+    margin-bottom: 2.5rem;
+  }
+  .spine-note {
+    font-size: 0.85rem; line-height: 1.8; color: var(--text-mid);
+    font-weight: 300;
+    background: var(--cream-dark);
+    padding: 1.5rem;
+  }
+
+  /* PSYCHOSOMATIC */
+  .psycho { background: var(--forest-mid); }
+  .psycho .section-eyebrow { color: var(--gold-light); }
+  .psycho .section-eyebrow::before { background: var(--gold-light); }
+  .psycho .section-title { color: var(--cream); }
+  .psycho-grid {
+    margin-top: 3.5rem;
+    display: grid; grid-template-columns: 1fr 1fr; gap: 2rem;
+  }
+  .psycho-card {
+    padding: 2rem;
+    background: rgba(245,240,232,0.06);
+    border: 1px solid rgba(245,240,232,0.12);
+  }
+  .psycho-card-title {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1.3rem; color: var(--cream); margin-bottom: 0.8rem;
+  }
+  .psycho-card-body {
+    font-size: 0.87rem; line-height: 1.8;
+    color: rgba(245,240,232,0.6); font-weight: 300;
+  }
+  .psycho-specialist-card {
+    margin-top: 3rem;
+    display: grid; grid-template-columns: 220px 1fr; gap: 3rem;
+    padding: 2.5rem;
+    background: rgba(245,240,232,0.06);
+    border: 1px solid rgba(245,240,232,0.15);
+    border-top: 3px solid var(--gold-light);
+  }
+  .psycho-specialist-left {
+    display: flex; flex-direction: column; align-items: center;
+    text-align: center; gap: 0.8rem;
+    border-right: 1px solid rgba(245,240,232,0.1);
+    padding-right: 3rem;
+  }
+  .psycho-avatar {
+    width: 72px; height: 72px; border-radius: 50%;
+    background: rgba(184,137,74,0.25);
+    border: 1px solid rgba(184,137,74,0.4);
+    display: flex; align-items: center; justify-content: center;
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1.4rem; font-weight: 500;
+    color: var(--gold-light);
+    margin-bottom: 0.4rem;
+  }
+  .psycho-specialist-name {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1.35rem; font-weight: 500; color: var(--cream);
+  }
+  .psycho-specialist-role {
+    font-size: 0.72rem; letter-spacing: 0.14em; text-transform: uppercase;
+    color: var(--gold-light); line-height: 1.6;
+  }
+  .psycho-specialist-desc {
+    font-size: 0.95rem; line-height: 1.9;
+    color: rgba(245,240,232,0.7); font-weight: 300;
+    margin-bottom: 1.8rem;
+  }
+  .psycho-pillars {
+    display: grid; grid-template-columns: repeat(3, 1fr); gap: 1.2rem;
+  }
+  .psycho-pillar {
+    padding: 1.2rem;
+    background: rgba(245,240,232,0.05);
+    border-top: 1px solid rgba(184,137,74,0.35);
+  }
+  .psycho-pillar-title {
+    font-size: 0.78rem; letter-spacing: 0.08em; text-transform: uppercase;
+    color: var(--gold-light); margin-bottom: 0.5rem;
+  }
+  .psycho-pillar-body {
+    font-size: 0.82rem; line-height: 1.7;
+    color: rgba(245,240,232,0.55); font-weight: 300;
+  }
+  @media (max-width: 900px) {
+    .psycho-specialist-card { grid-template-columns: 1fr; }
+    .psycho-specialist-left { border-right: none; border-bottom: 1px solid rgba(245,240,232,0.1); padding-right: 0; padding-bottom: 2rem; }
+    .psycho-pillars { grid-template-columns: 1fr; }
+  }
+
+  /* MANIFESTO */
+  .manifesto {
+    background: var(--cream);
+    text-align: center;
+    padding: 8rem 4rem;
+  }
+  .manifesto-text {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: clamp(2rem, 4.5vw, 3.5rem);
+    font-weight: 300; line-height: 1.3;
+    color: var(--forest);
+    max-width: 900px; margin: 0 auto;
+  }
+  .manifesto-text em { font-style: italic; color: var(--gold); }
+  .manifesto-text strong {
+    font-weight: 500;
+    display: block; margin-top: 0.5rem;
+  }
+  .manifesto-line {
+    width: 60px; height: 1px; background: var(--gold);
+    margin: 2.5rem auto;
+  }
+
+  /* CONTACT / CTA */
+  .cta-section {
+    background: var(--forest);
+    padding: 7rem 4rem;
+    display: grid; grid-template-columns: 1fr 1fr; gap: 6rem; align-items: center;
+  }
+  .cta-left .section-title { color: var(--cream); }
+  .cta-left .section-title em { color: var(--gold-light); }
+  .cta-body {
+    margin-top: 1.5rem; font-size: 1rem; line-height: 1.9;
+    color: rgba(245,240,232,0.65); font-weight: 300;
+  }
+  .cta-form { display: flex; flex-direction: column; gap: 1rem; }
+  .cta-input {
+    padding: 1rem 1.2rem;
+    background: rgba(245,240,232,0.07);
+    border: 1px solid rgba(245,240,232,0.2);
+    color: var(--cream);
+    font-family: 'Jost', sans-serif; font-size: 0.9rem;
+    outline: none; transition: border-color 0.2s;
+  }
+  .cta-input::placeholder { color: rgba(245,240,232,0.3); }
+  .cta-input:focus { border-color: var(--gold-light); }
+  .cta-submit {
+    padding: 1rem 2rem;
+    background: var(--gold);
+    color: var(--text-dark);
+    font-family: 'Jost', sans-serif;
+    font-size: 0.82rem; letter-spacing: 0.15em; text-transform: uppercase;
+    border: none; cursor: pointer;
+    transition: background 0.25s;
+  }
+  .cta-submit:hover { background: var(--gold-light); }
+
+  /* FOOTER */
+  footer {
+    padding: 2.5rem 4rem;
+    background: var(--forest);
+    border-top: 1px solid rgba(245,240,232,0.08);
+    display: flex; justify-content: space-between; align-items: center;
+  }
+  .footer-logo {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1.3rem; color: rgba(245,240,232,0.5); letter-spacing: 0.08em;
+  }
+  .footer-logo span { color: var(--gold-light); }
+  .footer-copy {
+    font-size: 0.78rem; color: rgba(245,240,232,0.3); letter-spacing: 0.05em;
+  }
+
+  /* ANIMATIONS */
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(24px); }
+    to   { opacity: 1; transform: translateY(0); }
+  }
+  .hero-eyebrow  { animation: fadeUp 0.7s ease both; }
+  .hero-title    { animation: fadeUp 0.7s 0.15s ease both; }
+  .hero-subtitle { animation: fadeUp 0.7s 0.3s ease both; }
+  .hero-cta      { animation: fadeUp 0.7s 0.45s ease both; }
+
+  /* RESPONSIVE */
+  @media (max-width: 900px) {
+    nav { padding: 1rem 2rem; }
+    .nav-links { display: none; }
+    section { padding: 5rem 2rem; }
+    .hero { padding: 7rem 2rem 4rem; }
+    .hero-ornament { display: none; }
+    .about, .spine, .cta-section { grid-template-columns: 1fr; gap: 3rem; }
+    .formula-grid { grid-template-columns: 1fr; }
+    .psycho-grid { grid-template-columns: 1fr; }
+    .about-stats { grid-template-columns: 1fr 1fr; }
+    footer { flex-direction: column; gap: 0.5rem; text-align: center; }
+  }
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <a href="#" class="nav-logo">Izba<span>Vit</span></a>
+  <ul class="nav-links">
+    <li><a href="#about">О методе</a></li>
+    <li><a href="#formula">Система</a></li>
+    <li><a href="#spine">Позвоночник</a></li>
+    <li><a href="#psycho">Психосоматика</a></li>
+    <li><a href="#contact">Контакт</a></li>
+  </ul>
+</nav>
+
+<!-- HERO -->
+<section class="hero" id="home">
+  <div class="hero-bg"></div>
+  <div class="hero-eyebrow">Пространство комплексного оздоровления</div>
+  <h1 class="hero-title">
+    Здоровье —<br>
+    это не борьба.<br>
+    Это <em>возвращение</em><br>
+    к норме.
+  </h1>
+  <p class="hero-subtitle">
+    Мы не работаем с симптомами. Мы возвращаем телу физиологические условия, в которых оно способно к самоисцелению.
+  </p>
+  <div class="hero-cta">
+    <a href="#contact" class="btn-primary">Начать восстановление</a>
+    <a href="#formula" class="btn-ghost">Узнать о методе</a>
+  </div>
+
+  <svg class="hero-ornament" viewBox="0 0 420 420" fill="none" xmlns="http://www.w3.org/2000/svg">
+    <circle cx="210" cy="210" r="200" stroke="#2C3D2E" stroke-width="0.5"/>
+    <circle cx="210" cy="210" r="160" stroke="#2C3D2E" stroke-width="0.5"/>
+    <circle cx="210" cy="210" r="120" stroke="#B8894A" stroke-width="0.5"/>
+    <circle cx="210" cy="210" r="80" stroke="#B8894A" stroke-width="0.5"/>
+    <circle cx="210" cy="210" r="40" stroke="#2C3D2E" stroke-width="0.5"/>
+    <line x1="10" y1="210" x2="410" y2="210" stroke="#2C3D2E" stroke-width="0.3"/>
+    <line x1="210" y1="10" x2="210" y2="410" stroke="#2C3D2E" stroke-width="0.3"/>
+    <line x1="68" y1="68" x2="352" y2="352" stroke="#B8894A" stroke-width="0.3"/>
+    <line x1="352" y1="68" x2="68" y2="352" stroke="#B8894A" stroke-width="0.3"/>
+  </svg>
+</section>
+
+<!-- ABOUT -->
+<section class="about" id="about">
+  <div class="about-text">
+    <div class="section-eyebrow">Ксения Ерофеева</div>
+    <h2 class="section-title">Потомственный лекарь,<br><em>практик системного</em><br>телесного восстановления</h2>
+    <p class="about-body">
+      Ксения Ерофеева — создатель авторского метода и основатель пространств комплексного оздоровления IzbaVit. <strong>Медицинское образование</strong> в сочетании с глубокой телесной практикой позволяет работать с телом системно — не устраняя симптомы, а восстанавливая физиологические условия для самоисцеления.<br><br>
+      Её подход охватывает всё тело целиком: <strong>жидкости → фасции и мышцы → позвоночник → органы</strong>. Это не лечение отдельного симптома, а работа с целостной системой.
+    </p>
+    <div class="about-stats">
+      <div class="stat-card">
+        <div class="stat-number">20</div>
+        <div class="stat-label">лет телесной практики</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-number">1000+</div>
+        <div class="stat-label">клиентов, где стандартные подходы не дали результата</div>
+      </div>
+    </div>
+  </div>
+  <div class="about-visual">
+    <div class="about-circle-outer">
+      <div class="about-circle-inner">
+        <div class="about-circle-name">Ксения Ерофеева</div>
+        <div class="about-circle-role">Потомственный лекарь<br>Основатель IzbaVit<br>Медицинское образование</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FORMULA -->
+<section class="formula" id="formula">
+  <div class="section-eyebrow">Система оздоровления</div>
+  <h2 class="section-title">Формула здоровья <em>IzbaVit</em></h2>
+  <p class="formula-intro">
+    Тело — это единая система. Когда один уровень нарушен, страдают все остальные. Именно поэтому мы работаем последовательно, возвращая телу способность питать и защищать себя изнутри.
+  </p>
+  <div class="formula-grid">
+    <div class="formula-card">
+      <span class="formula-num">01</span>
+      <div class="formula-icon">
+        <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2v4M12 18v4M4.22 4.22l2.83 2.83M16.95 16.95l2.83 2.83M2 12h4M18 12h4M4.22 19.78l2.83-2.83M16.95 7.05l2.83-2.83"/></svg>
+      </div>
+      <div class="formula-card-title">Чистый кишечник</div>
+      <p class="formula-card-body">
+        Кишечник — основа питания каждой клетки и работы иммунной системы. Здесь формируется качество крови, наполняется лимфатическая система, создаётся внутренняя среда организма. Антипаразитарные программы, восстановление микробиоты, висцеральные практики.
+      </p>
+    </div>
+    <div class="formula-card">
+      <span class="formula-num">02</span>
+      <div class="formula-icon">
+        <svg viewBox="0 0 24 24"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2z"/><path d="M12 6v6l4 2"/></svg>
+      </div>
+      <div class="formula-card-title">Кровь и лимфа</div>
+      <p class="formula-card-body">
+        Главные жидкости тела питают каждую клетку, выводят продукты обмена, поддерживают иммунитет и обеспечивают восстановление тканей. Качество этих систем напрямую зависит от состояния кишечника.
+      </p>
+    </div>
+    <div class="formula-card">
+      <span class="formula-num">03</span>
+      <div class="formula-icon">
+        <svg viewBox="0 0 24 24"><path d="M12 2L2 7l10 5 10-5-10-5zM2 17l10 5 10-5M2 12l10 5 10-5"/></svg>
+      </div>
+      <div class="formula-card-title">Позвоночник и симметрия</div>
+      <p class="formula-card-body">
+        Ровный позвоночник — это свободный кровоток, полноценная иннервация, правильное положение органов. Вакуумная терапия безопасно снимает спазмы, возвращает подвижность тканей и восстанавливает физиологичную циркуляцию.
+      </p>
+    </div>
+  </div>
+</section>
+
+<!-- SPINE -->
+<section class="spine" id="spine">
+  <div class="spine-left">
+    <div class="section-eyebrow">Работа с позвоночником</div>
+    <h2 class="section-title">Когда тело ровное — органы <em>работают</em></h2>
+    <div class="spine-zones">
+      <div class="spine-zone">
+        <div class="spine-zone-header">
+          <div class="zone-dot"></div>
+          <div class="spine-zone-title">Шейный отдел</div>
+        </div>
+        <div class="spine-zone-body">
+          Нарушения могут проявляться в виде отёчности лица, ухудшения зрения и слуха, головных болей, скачков давления, панических атак, онемения в руках и снижения концентрации.
+        </div>
+      </div>
+      <div class="spine-zone">
+        <div class="spine-zone-header">
+          <div class="zone-dot"></div>
+          <div class="spine-zone-title">Грудной отдел</div>
+        </div>
+        <div class="spine-zone-body">
+          Связан с поверхностным дыханием, хронической усталостью, сдавленностью в груди, межрёберными болями, застоем лимфы, тревожностью и ощущением внутреннего напряжения.
+        </div>
+      </div>
+      <div class="spine-zone">
+        <div class="spine-zone-header">
+          <div class="zone-dot"></div>
+          <div class="spine-zone-title">Поясничный отдел и таз</div>
+        </div>
+        <div class="spine-zone-body">
+          Нарушения здесь проявляются как холодные ноги, отёки, варикозные изменения, боли в пояснице, застой в органах малого таза, гинекологические и урологические нарушения.
+        </div>
+      </div>
+    </div>
+  </div>
+  <div class="spine-right">
+    <blockquote class="spine-quote">
+      «Симметричное тело — это не про красиво. Это про свободный кровоток, полноценную иннервацию, правильное положение органов.»
+    </blockquote>
+    <div class="spine-note">
+      Ключевой инструмент — <strong>вакуумная терапия</strong>. Она позволяет безопасно снять спазмы, вернуть подвижность тканей и восстановить физиологичную циркуляцию в теле.<br><br>
+      Процедуры проводят мастера IzbaVit в наших пространствах. Возможно обучение — очно или онлайн. Мы передаём метод и мышление, а не просто технику.
+    </div>
+  </div>
+</section>
+
+<!-- PSYCHOSOMATIC -->
+<section class="psycho" id="psycho">
+  <div class="section-eyebrow">Психосоматика</div>
+  <h2 class="section-title">За каждым диагнозом<br>стоит <em>событие</em></h2>
+  <div class="psycho-grid">
+    <div class="psycho-card">
+      <div class="psycho-card-title">Тело не болеет случайно</div>
+      <p class="psycho-card-body">
+        Любой симптом — это адаптационная реакция организма. Стрессовое событие запускает реакцию сразу на трёх уровнях: психика → мозг → тело. Тело меняет работу органов, сосудов, мышц и тканей. Это биологический механизм выживания, а не случайный сбой.
+      </p>
+    </div>
+    <div class="psycho-card">
+      <div class="psycho-card-title">Мир в душе — это физиология</div>
+      <p class="psycho-card-body">
+        Когда конфликт разрешён — нервная система выходит из режима выживания, тело перестаёт удерживать напряжение, запускаются процессы восстановления. Симптом больше не нужен — тело перестаёт его поддерживать.
+      </p>
+    </div>
+  </div>
+  <div class="psycho-specialist-card">
+    <div class="psycho-specialist-left">
+      <div class="psycho-avatar">ЕЕ</div>
+      <div class="psycho-specialist-name">Евгений Ерофеев</div>
+      <div class="psycho-specialist-role">Специалист по психосоматике IzbaVit</div>
+    </div>
+    <div class="psycho-specialist-right">
+      <p class="psycho-specialist-desc">
+        Евгений работает на стыке биологии, физиологии и телесной психологии. Его метод основан на чёткой причинно-следственной логике: каждый симптом имеет конкретное предшествующее событие — и именно с ним ведётся работа.
+      </p>
+      <div class="psycho-pillars">
+        <div class="psycho-pillar">
+          <div class="psycho-pillar-title">Биология и физиология</div>
+          <div class="psycho-pillar-body">Работа опирается на биологические механизмы адаптации тела, а не на предположения или интерпретации.</div>
+        </div>
+        <div class="psycho-pillar">
+          <div class="psycho-pillar-title">Причинно-следственная логика</div>
+          <div class="psycho-pillar-body">Каждый симптом — следствие конкретного события. Находим событие — убираем причину напряжения.</div>
+        </div>
+        <div class="psycho-pillar">
+          <div class="psycho-pillar-title">Без мистики</div>
+          <div class="psycho-pillar-body">Никакой избыточной психологизации. Только ясная логика, понятная телу и уму.</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- MANIFESTO -->
+<section class="manifesto">
+  <div class="manifesto-line"></div>
+  <p class="manifesto-text">
+    В IzbaVit мы не ищем виноватых<br>
+    и не боремся с телом.<br>
+    <em>Мы возвращаем ему условия,<br>
+    в которых здоровье — это норма.</em>
+  </p>
+  <div class="manifesto-line"></div>
+</section>
+
+<!-- CTA / CONTACT -->
+<section class="cta-section" id="contact">
+  <div class="cta-left">
+    <div class="section-eyebrow" style="color: var(--gold-light);">
+      <span style="display:block;width:32px;height:1px;background:var(--gold-light);"></span>
+      Начать путь
+    </div>
+    <h2 class="section-title" style="color: var(--cream);">Готовы к <em>восстановлению?</em></h2>
+    <p class="cta-body">
+      Оставьте заявку — мы свяжемся с вами, чтобы подобрать подходящую программу и ответить на все вопросы. Первичная консультация поможет определить, с чего начать именно вам.
+    </p>
+  </div>
+  <div>
+    <div class="cta-form">
+      <input class="cta-input" type="text" placeholder="Ваше имя">
+      <input class="cta-input" type="tel" placeholder="Номер телефона или мессенджер">
+      <textarea class="cta-input" rows="3" placeholder="Кратко о вашем запросе (необязательно)" style="resize:vertical;"></textarea>
+      <button class="cta-submit">Отправить заявку</button>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-logo">Izba<span>Vit</span></div>
+  <div class="footer-copy">© 2024 IzbaVit — Пространство комплексного оздоровления</div>
+</footer>
+
+</body>
+</html>
